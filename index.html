@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Organização de Peças</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <img src="logo-mazzocatto.png" class="logo" alt="Logo">
+        <h1>ORGANIZAÇÃO DE PEÇAS</h1>
+    </div>
+
+    <form id="formPeca">
+        <input type="text" id="marca" placeholder="Marca do veículo" required>
+        <input type="text" id="modeloVeiculo" placeholder="Modelo do veículo" required>
+        <input type="text" id="ano" placeholder="Ano do veículo" required>
+
+        <select id="armazem" required>
+            <option value="">Armazém</option>
+            <script>
+                for (let i = 1; i <= 50; i++) {
+                    document.write(`<option value="${String(i).padStart(2, "0")}">${String(i).padStart(2, "0")}</option>`);
+                }
+            </script>
+        </select>
+
+        <input type="text" id="nomePeca" placeholder="Nome da peça" required>
+        <input type="text" id="observacoes" placeholder="Observações">
+
+        <button type="submit">Salvar</button>
+    </form>
+
+    <input type="text" id="pesquisa" placeholder="Pesquisar peças...">
+
+    <table>
+        <thead>
+            <tr>
+                <th>MARCA</th>
+                <th>MODELO</th>
+                <th>ANO</th>
+                <th>ARMAZÉM</th>
+                <th>PEÇA</th>
+                <th>OBSERVAÇÕES</th>
+                <th class="acoes">AÇÕES</th>
+            </tr>
+        </thead>
+        <tbody id="listaPecas"></tbody>
+    </table>
+
+    <button class="exportar" onclick="exportarPDF()">Exportar para PDF</button>
+
+</div>
+
+<!-- Biblioteca PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
